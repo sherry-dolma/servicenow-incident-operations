@@ -1,0 +1,28 @@
+# Multi-User Outage Coordination — Parent-Child Linking, Outage Tracking & Problem Handoff (`incident`)
+
+## Business Scenario
+Multiple employees across departments reported intermittent slowness and outage errors on the Customer Reporting Portal (`INC0010036`, `INC0010037`, `INC0010038`). Leaving separate P1 tickets open would trigger duplicate SLA clocks, split engineering effort, and fragment user communications.
+
+## Incident Coordination Workflow Executed in ServiceNow
+
+### 1. Prioritization & Duplicate Ticket Consolidation (Parent-Child Linking)
+- Validated **Impact (`1 - High`)** and **Urgency (`1 - High`)** to drive **Priority (`1 - Critical`)** on the primary Parent Incident (`INC0010037`).
+- Linked duplicate user reports (`INC0010036` — *Adela Cervantsz*, `INC0010038` — *Mabel Weeden*) via **Related Records → Parent Incident**, consolidating troubleshooting under one `Child Incidents` hierarchy.
+
+### 2. Controlled Communication (`Work notes` vs. `Additional comments`)
+- **Work Notes (Internal IT Only):** Documented technical triage details, backend team failover actions, and cross-team handoffs without exposing raw infrastructure notes to end users.
+- **Additional Comments (Customer-Facing):** Delivered clear, jargon-free status updates confirming restoration progress to affected callers.
+
+### 3. Outage Tracking & CMDB Correlation (`cmdb_ci_outage` & `Related Records`)
+- Logged an active **Outage** record (`cmdb_ci_outage`) linked to the impacted service/CI with exact `Begin` and `End` timestamps to track true downtime duration.
+- Used the **Related Records** tab to check **Caused by Change** correlation and link a **Problem (`PRB`)** record for permanent Root Cause Analysis (RCA).
+
+### 4. Resolution & Automatic Child Sync (`Solved (Work Around)`)
+- Once the backend team restored service via a temporary failover workaround, resolved the Parent Incident using **`Resolution code = Solved (Work Around)`** (preserving distinction from a permanent fix).
+- Verified ServiceNow's out-of-the-box `Update Child Incidents` synchronization propagated the resolution state, code, and notes down to all linked Child Incidents (`INC0010036`, `INC0010038`).
+
+## Verification Screenshots
+- `screenshot-01-worknotes-vs-comments.png` — P1 Incident Activity Stream separating internal Work Notes from customer Additional Comments.
+- `screenshot-02-child-incidents-linked.png` — Child Incidents related list consolidating duplicate user reports.
+- `screenshot-03-related-records-and-outage.png` — Outage record (`cmdb_ci_outage`) and Related Records (`Problem` / `Change` linkage).
+- `screenshot-04-resolved-workaround.png` — Parent Incident resolved with `Solved (Work Around)` and synchronized to Child Incidents.
